@@ -2,6 +2,7 @@ package nav;
 
 import org.junit.Test;
 import java.util.*;
+import static net.runelite.api.gameval.ItemID.*;
 import static org.junit.Assert.*;
 
 public class ModelTest {
@@ -10,10 +11,10 @@ public class ModelTest {
     public ModelTest(){
         m.levels.put(Model.C,20);
         m.prices.put(ring.product,500L);
-        m.prices.put(ring.inputs[0],100L);
-        m.prices.put(ring.inputs[1],250L);
-        m.stock.put(ring.inputs[0],20L);
-        m.stock.put(ring.inputs[1],4L);
+        m.prices.put(GOLD_BAR,100L);
+        m.prices.put(SAPPHIRE,250L);
+        m.stock.put(GOLD_BAR,20L);
+        m.stock.put(SAPPHIRE,4L);
     }
     @Test public void tax(){assertEquals(0,Model.tax(49));assertEquals(1,Model.tax(50));assertEquals(5000000,Model.tax(999999999L));}
     @Test public void bank(){
@@ -26,7 +27,7 @@ public class ModelTest {
         assertEquals(5,m.rank(Map.of(),Model.C,true,false).size());
     }
     @Test public void missing(){
-        m.prices.remove(ring.inputs[1]);assertFalse(m.new Result(ring,1).priced);
+        m.prices.remove(SAPPHIRE);assertFalse(m.new Result(ring,1).priced);
     }
     @Test public void ready(){
         m.stock.clear();assertTrue(m.rank(Map.of(),Model.C,false,true).isEmpty());

@@ -37,7 +37,7 @@ tasks.register('run', JavaExec) {
 	mainClass = pluginMainClass
 
 	jvmArgs "-ea"
-	args "--developer-mode", "--debug"
+	args "--developer-mode"
 }
 
 tasks.register('shadowJar', Jar) {
@@ -64,4 +64,17 @@ tasks.register('shadowJar', Jar) {
 	group = BasePlugin.BUILD_GROUP
 	archiveClassifier.set('shadow')
 	archiveFileName.set("${rootProject.name}-${project.version}-all.jar")
+}
+
+// Only the offline preview includes test code and captured market data.
+tasks.register('previewJar', Jar) {
+    dependsOn testClasses
+    archiveFileName.set('Preview.jar')
+    manifest { attributes 'Main-Class': 'nav.Preview' }
+    from(sourceSets.main.output) {
+        include 'nav/Activity*.class', 'nav/Journal*.class', 'nav/Board*.class', 'nav/Model*.class'
+    }
+    from(sourceSets.test.output) {
+        include 'nav/Preview*.class', 'hourly.tsv'
+    }
 }
